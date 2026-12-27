@@ -288,3 +288,83 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; a
 .kface img{width:100%;height:100%;object-fit:cover;object-position:left top;border-radius:18px;display:block;pointer-events:none}
 .kback{transform:rotateY(180deg);display:grid;place-items:center;color:#111;font-weight:700;font-size:32px}
 .khint{text-align:center;font-size:13px;opacity:.6;margin-bottom:18px}
+
+/* radial sidebar */
+.menu.radial{position:fixed;inset:0;z-index:100;padding:0;overflow:hidden;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:rfade .25s both}
+.menu.radial[hidden]{display:none}
+.menu.radial .wrap{position:static;padding:0;max-width:none}
+.menu.radial .top{display:block;margin:0;padding:0;border:0}
+.menu.radial .top .label{display:none}
+.menu.radial #menuClose{position:fixed;right:18px;top:calc(50% - 29px);width:58px;height:58px;background:#fff;color:#111;z-index:2}
+.menu.radial nav{position:fixed;right:0;top:50%;width:0;height:0;display:block;margin:0;padding:0}
+.menu.radial .ring{position:absolute;left:-175px;top:-175px;width:350px;height:350px;border-radius:50%;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 46px rgba(255,255,255,.04);animation:rring .45s cubic-bezier(.2,.9,.3,1.2) both}
+.menu.radial nav a{position:absolute;left:-38px;top:-38px;width:76px;height:76px;margin:0;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:#161616;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:translate(var(--x),var(--y));animation:rpop .45s cubic-bezier(.2,.9,.3,1.25) var(--d) both}
+.menu.radial nav a span{font:700 10px/1.1 var(--mono);letter-spacing:0;text-transform:uppercase;text-align:center}
+.menu.radial nav a .i{width:22px;height:22px}
+.menu.radial nav a[aria-current],.menu.radial nav a:active{background:#fff;color:#111}
+@keyframes rpop{from{transform:translate(0,0) scale(.3);opacity:0}}
+@keyframes rring{from{transform:scale(.3) rotate(-90deg);opacity:0}}
+@keyframes rfade{from{opacity:0}}
+
+/* trigger bottom-right, quarter ring */
+.rbtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;z-index:90;background:#fff;color:#111;box-shadow:0 8px 24px #0008}
+.fab{right:auto;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.menu.radial #menuClose{top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));animation:rspin .4s cubic-bezier(.22,1,.36,1) both}
+.menu.radial nav{top:auto;bottom:calc(47px + env(safe-area-inset-bottom,0px));right:47px}
+.menu.radial .ring{left:-215px;top:-215px;width:430px;height:430px}
+.menu.radial nav a{left:-36px;top:-36px;width:72px;height:72px;transition:transform .32s cubic-bezier(.5,0,.75,0),opacity .32s}
+.menu.radial{transition:opacity .34s ease}
+.menu.radial.closing{opacity:0;pointer-events:none}
+.menu.radial.closing nav a{animation:none;transform:translate(0,0) scale(.3);opacity:0}
+.menu.radial.closing .ring,.menu.radial.closing #menuClose{animation:rout .32s ease forwards}
+@keyframes rspin{from{transform:rotate(-135deg);opacity:0}}
+@keyframes rout{to{transform:scale(.4) rotate(60deg);opacity:0}}
+/* page transition */
+main,footer{transition:opacity .28s ease,transform .28s ease}
+main{animation:pin .55s cubic-bezier(.22,1,.36,1) backwards}
+body.leaving main,body.leaving footer{opacity:0;transform:translateY(-14px)}
+@keyframes pin{from{opacity:0;transform:translateY(22px)}}
+
+/* hero tanpa pill jatuh */
+.hero .stage{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:56px 0 6px}
+.hero .stage .name{position:static;margin:0;transform:none;background:linear-gradient(100deg,var(--fg) 35%,#777 50%,var(--fg) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite;white-space:nowrap}
+.role{font:700 12px/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase;text-align:center;opacity:.65;margin-top:10px}
+@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
+/* lampu sorot gantungan */
+#kstage:before{content:"";position:absolute;left:50%;top:60px;width:340px;height:380px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);animation:breathe 4s ease-in-out infinite alternate;pointer-events:none}
+[data-theme="light"] #kstage:before{background:radial-gradient(closest-side,rgba(0,0,0,.12),transparent)}
+@keyframes breathe{to{opacity:.45}}
+/* blur in, word stagger, marker */
+.fx-blur{animation:blurin .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes blurin{from{opacity:0;filter:blur(14px);transform:translateY(12px)}}
+.wd{display:inline-block;animation:wordin .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes wordin{from{opacity:0;transform:translateY(.7em);filter:blur(4px)}}
+.mk{background:linear-gradient(currentColor,currentColor) 0 88%/0 0 no-repeat;position:relative;display:inline-block;z-index:0}
+.mk:after{content:"";position:absolute;left:-4px;right:-4px;bottom:.06em;height:.34em;background:currentColor;opacity:.22;transform-origin:left;animation:mark .7s .7s cubic-bezier(.22,1,.36,1) both;z-index:-1}
+@keyframes mark{from{transform:scaleX(0)}}
+/* cahaya ikut jari, kilau tombol, garis progres */
+.card{position:relative}
+.card>.glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(220px circle at var(--mx) var(--my),rgba(140,140,140,.22),transparent 70%)}
+.card.lit>.glow{opacity:1}
+a.btn{position:relative;overflow:hidden}
+a.btn:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(160,160,160,.45),transparent);animation:sweep 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{60%,100%{left:130%}}
+#prog{position:fixed;left:0;top:0;height:2px;width:100%;background:#fff;mix-blend-mode:difference;transform-origin:left;transform:scaleX(0);z-index:95}
+
+/* gantungan 3D */
+#kstage{perspective:none}
+#kstage svg{opacity:1;z-index:2}
+#key{transform-style:preserve-3d}
+.slab{position:absolute;inset:0;border-radius:26px;pointer-events:none}
+.kface{transform:translateZ(10px);background:linear-gradient(145deg,#fff 0%,#d4d4d4 45%,#fafafa 60%,#a9a9a9 100%);border:1px solid #fff;box-shadow:inset 0 0 0 1px #0002,inset 0 -6px 12px #0003}
+.kface.kback{transform:rotateY(180deg) translateZ(10px);background:linear-gradient(145deg,#2b2b2b,#0c0c0c 55%,#333);color:#eee;border-color:#666}
+.kface img{box-shadow:0 0 0 2px #111}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat}
+
+/* sisi belakang: daftar nama bergaris */
+.kface.kback{display:flex;flex-direction:column;justify-content:center;padding:40px 18px 18px}
+.kback span{display:block;text-align:center;font:700 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.kback span:first-child{font-size:17px}
+.kface.kback{align-items:stretch}
+
+#kstage{height:540px}
