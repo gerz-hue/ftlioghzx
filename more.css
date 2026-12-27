@@ -1,0 +1,26 @@
+.bighead{margin:6px 0 22px;font:900 clamp(2.8rem,15vw,6rem)/.92 system-ui,sans-serif;letter-spacing:-.04em;text-transform:uppercase}
+.bighead span{display:block}
+.bighead span+span{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+/* about: foto jadi pembuka */
+@media(max-width:800px){#about .about{display:flex;flex-direction:column;gap:20px}#about .about>.col{display:contents}#about .photo-card{order:-1}}
+/* demo terjemahan */
+.demo{margin:0 0 24px;border:1px solid rgba(128,128,128,.35);border-radius:22px;padding:18px;background:rgba(128,128,128,.08)}
+.demo small{font:700 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.demo .box{margin-top:12px;border:2px solid var(--fg);border-radius:14px;padding:16px;min-height:84px;font:600 16px/1.5 var(--mono)}
+.demo .box b{display:inline-block;font-size:11px;padding:2px 8px;margin-bottom:8px;border-radius:6px;background:var(--fg);color:var(--bg)}
+.demo .box p{margin:0;min-height:48px;color:var(--fg)}
+/* nama raksasa di footer */
+.bigname{display:flex;justify-content:center;overflow:hidden;font:900 27vw/.9 system-ui,sans-serif;letter-spacing:-.05em;padding:24px 0 6px;user-select:none}
+.bigname i{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--fg);opacity:.55}
+
+/* tombol WA melayang dibuang: WA sudah ada di footer dan Contact */
+.fab{display:none!important}
+
+/* wordmark: logo G tanpa latar sebagai huruf pertama -> [G]hAzx */
+header.nav .logo{gap:1px;align-items:baseline}
+header.nav .logo b{display:block;width:30px;height:24px;background:none;border-radius:0;overflow:visible;flex:none;align-self:baseline}
+header.nav .logo b::before,header.nav .logo b::after{content:none}
+header.nav .logo .gmark{width:30px;height:24px;background:var(--fg);filter:none;transform:translateY(1px)}
+header.nav .logo:hover .gmark{transform:translateY(1px) rotate(-8deg)}
+header.nav .logo span:before{content:"h";font-size:29px}
+header.nav .logo span:after{font-size:31px}
