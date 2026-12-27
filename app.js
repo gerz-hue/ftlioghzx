@@ -297,11 +297,13 @@ if(!document.getElementById('kstage'))return;
 const S=document.getElementById('kstage'),K=document.getElementById('key'),C=document.getElementById('chain');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* tebal: tumpukan lapisan */
-for(let z=-9;z<=9;z+=1.5){const e=document.createElement('i');e.className='slab';e.style.transform=`translateZ(${z}px)`;e.style.background=`hsl(0 0% ${52+Math.abs(z)*3.5}%)`;K.prepend(e)}
+for(let z=-1.5;z<=1.5;z+=1){const e=document.createElement('i');e.className='slab';e.style.transform=`translateZ(${z}px)`;e.style.background=`hsl(0 0% ${38+Math.abs(z)*8}%)`;K.prepend(e)}
 const glares=[...K.querySelectorAll('.kface')].map(f=>{const g=document.createElement('i');g.className='glare';f.appendChild(g);return g});
-const L=170,TOP=8,W=190;let x,y,vx=0,vy=0,rz=0,ry=0,rx=0,vr=0,spin=0,drag=null,ax;
+const L=198,TOP=-60,W=190;let x,y,vx=0,vy=0,rz=0,ry=0,rx=0,vr=0,spin=0,drag=null,ax;
 function init(){ax=S.clientWidth/2;x=ax+70;y=TOP+L-25}
 init();addEventListener('resize',init);
+function drop(){x=ax+110;y=TOP-260;vx=-2;vy=0}
+if(document.getElementById('intro')){y=-900;addEventListener('introdone',drop,{once:true})}else if(!still)drop();
 K.addEventListener('pointerdown',e=>{K.setPointerCapture(e.pointerId);const r=S.getBoundingClientRect();
  drag={dx:e.clientX-r.left-x,dy:e.clientY-r.top-y,px:e.clientX};vr=0});
 K.addEventListener('pointermove',e=>{if(!drag)return;const r=S.getBoundingClientRect();
@@ -311,19 +313,16 @@ const up=()=>drag=null;K.addEventListener('pointerup',up);K.addEventListener('po
 let last=0,acc=0,time=0;
 function step(){time+=.016;
  if(!drag){const dx=x-ax,dy=y-TOP,d=Math.hypot(dx,dy)||1;
-  if(d>L){const f=(d-L)*.045;vx-=dx/d*f;vy-=dy/d*f}
-  vy+=.7;vx*=.975;vy*=.95;x+=vx;y+=vy;
+  if(d>L&&y>-800){const f=(d-L)*.045;vx-=dx/d*f;vy-=dy/d*f}
+  if(y>-800)vy+=.7;vx*=.975;vy*=.95;x+=vx;y+=vy;
   spin+=vr;vr*=.97;if(Math.abs(vr)<3){const t=Math.round(spin/360)*360;vr+=(t-spin)*.006;vr*=.96}}
  const want=Math.max(-70,Math.min(70,Math.atan2(ax-x,y-TOP)*57.3));rz+=(want-rz)*.18;
- const idle=still?0:Math.sin(time*1.1)*22;
+ const idle=still?0:Math.sin(time*1.1)*10;
  ry+=(spin+idle+vx*2-ry)*.25;rx+=(Math.max(-25,Math.min(25,-vy*2.2))+(still?0:4+Math.sin(time*.8)*4)-rx)*.12;
 }
 function rope(cx,cy){
- const sag=Math.max(0,L-10-Math.hypot(cx-ax,cy));let s='';
- for(const side of [-1,1]){
-  const sx=ax+side*46,p=`M${sx} -4 Q${(sx+cx)/2+side*(4+sag*.45)} ${cy/2+sag*.6} ${cx+side*5} ${cy}`,id='strap'+(side>0?1:0);
-  s+=`<path d="${p}" stroke="#000" stroke-opacity=".45" stroke-width="22" transform="translate(3 5)"/><path d="${p}" stroke="#777" stroke-width="21"/><path id="${id}" d="${p}" stroke="${side<0?'#181818':'#242424'}" stroke-width="18.5"/><path d="${p}" stroke="#666" stroke-width="13" stroke-opacity=".25"/><text font-family="monospace" font-size="10" font-weight="700" letter-spacing="3" fill="#fff" stroke="none"><textPath href="#${id}" startOffset="10" dominant-baseline="central">GHAZX • GHAZX • GHAZX</textPath></text>`}
- return `<g fill="none">${s}</g>`}
+ const sag=Math.max(0,L-30-Math.hypot(cx-ax,cy-TOP)),p=`M${ax} ${TOP} Q${(ax+cx)/2+sag*.6} ${(TOP+cy)/2+sag*.5} ${cx} ${cy}`;
+ return `<g fill="none"><path d="${p}" stroke="#000" stroke-opacity=".45" stroke-width="32" transform="translate(4 6)"/><path d="${p}" stroke="#888" stroke-width="31"/><path id="strap" d="${p}" stroke="#171717" stroke-width="28"/><path d="${p}" stroke="#fff" stroke-opacity=".35" stroke-width="22" stroke-dasharray="1 5"/><path d="${p}" stroke="#171717" stroke-width="18"/><text font-family="monospace" font-size="13" font-weight="700" letter-spacing="4" fill="#fff"><textPath href="#strap" startOffset="16" dominant-baseline="central">GHAZX • GHAZX • GHAZX</textPath></text></g>`}
 function metal(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#555" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#d9d9d9" stroke-width="3"/><circle cx="${cx-1}" cy="${cy-1}" r="${r}" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="${r*1.6} 99" stroke-dashoffset="${-r*3}"/>`}
 function draw(t){acc+=Math.min(50,t-last);last=t;while(acc>16){step();acc-=16}
  K.style.transform=`translate(${x-W/2}px,${y}px) perspective(800px) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
@@ -394,4 +393,25 @@ requestAnimationFrame(t=>{last=t;draw(t)});
   var p=document.createElement('div');p.id='prog';document.body.appendChild(p);
   function prog(){var m=document.documentElement.scrollHeight-innerHeight;p.style.transform='scaleX('+(m>0?scrollY/m:0)+')';}
   addEventListener('scroll',prog,{passive:true});prog();
+})();
+
+/* intro */
+(function(){
+  var el=document.getElementById('intro');
+  function ready(){document.body.classList.add('ready');dispatchEvent(new Event('introdone'));}
+  if(!el){ready();return;}
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var word=el.querySelector('.word'),bar=el.querySelector('.bar i'),num=el.querySelector('small');
+  'Portfolio'.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c;if(i>3)s.className='it';
+    s.style.setProperty('--x',((Math.random()-.5)*220)+'px');s.style.setProperty('--y',((Math.random()-.5)*320)+'px');s.style.setProperty('--r',((Math.random()-.5)*180)+'deg');s.style.animationDelay=(i*.07)+'s';word.appendChild(s);});
+  ['JS','PY','HTML','CSS'].forEach(function(t,i){var s=document.createElement('b');s.textContent=t;s.className='tile t'+i;el.appendChild(s);});
+  document.body.style.overflow='hidden';
+  var dur=still?300:2600,t0=performance.now();
+  (function tick(t){
+    var p=Math.min(1,Math.max(0,(t-t0)/dur));bar.style.transform='scaleX('+p+')';num.textContent=Math.round(p*100)+'%';
+    if(p<1)return requestAnimationFrame(tick);
+    el.classList.add('out');document.body.style.overflow='';
+    try{sessionStorage.setItem('intro','1')}catch(e){}
+    setTimeout(ready,350);setTimeout(function(){el.remove()},900);
+  })(t0);
 })();

@@ -26,6 +26,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <p>WELCOME TO MY</p>
+  <div class="word"></div>
+  <div class="bar"><i></i></div><small>0%</small>
+</div>
+<script>try{if(sessionStorage.getItem('intro'))document.getElementById('intro').remove()}catch(e){}</script>
+
 <div class="aura" aria-hidden="true"></div><span class="amb a1" aria-hidden="true"></span><span class="amb a2" aria-hidden="true"></span><canvas id="stars" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -86,14 +93,14 @@
 <main>
 <div class="hero band" id="home">
     <div class="wrap">
-      <div class="stage">
-        <h1 class="name">GhAzx</h1>
-        <p class="role" data-id="Penerjemah Game &amp; Pembuat Web">Game Translator &amp; Web Builder</p>
-      </div>
       <div id="kstage"><svg aria-hidden="true"><g id="chain"></g></svg>
-        <div id="key"><div class="kface"><img src="img/geri.webp" width="520" height="842" alt="GhAzx wearing a motorcycle helmet" draggable="false"></div><div class="kface kback"><span>Geri Ramadan</span><span>GhAzx</span><span>Game Translator</span><span>Web Builder</span></div></div>
+        <div id="key"><div class="kface"><img src="img/geri.webp" width="520" height="842" alt="GhAzx wearing a motorcycle helmet" draggable="false"><div class="poster" aria-hidden="true"><em>GHAZX</em><b>GERI<br>RAMADAN</b><strong>TRANSLATOR</strong></div></div><div class="kface kback"><span>Geri Ramadan</span><span>GhAzx</span><span>Game Translator</span><span>Web Builder</span></div></div>
       </div>
       <p class="khint" data-id="Tarik, ayun, atau geser ke samping buat muter">Pull it, swing it, flick sideways to spin</p>
+      <div class="stage">
+        <h1 class="bigname" aria-label="Geri Ramadan"><span>GERI</span><span class="line">RAMADAN</span></h1>
+        <p class="role" data-id="Penerjemah Game &amp; Pembuat Web">Game Translator &amp; Web Builder</p>
+      </div>
       <div class="codebox"><div class="cb-top"><i></i><i></i><i></i><span>ghazx.js</span></div><pre class="codeline" id="codeline" aria-label="Code snippet: a profile object with name GhAzx, role Game Translator, channel GhAzxGame, language Indonesian"></pre></div>
       <p class="lede" data-id="Aku menerjemahkan game ke bahasa Indonesia dan membagikannya lewat channel WhatsApp dan website, supaya lebih banyak pemain bisa menikmatinya dalam bahasa sendiri.">I translate games into Indonesian and share them through a WhatsApp channel and a website, so more players can enjoy them in their own language.</p>
       <div class="cta-row">
