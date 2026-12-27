@@ -299,7 +299,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* tebal: tumpukan lapisan */
 for(let z=-1.5;z<=1.5;z+=1){const e=document.createElement('i');e.className='slab';e.style.transform=`translateZ(${z}px)`;e.style.background=`hsl(0 0% ${38+Math.abs(z)*8}%)`;K.prepend(e)}
 const glares=[...K.querySelectorAll('.kface')].map(f=>{const g=document.createElement('i');g.className='glare';f.appendChild(g);return g});
-const L=198,TOP=-60,W=190;let x,y,vx=0,vy=0,rz=0,ry=0,rx=0,vr=0,spin=0,drag=null,ax;
+const L=108,TOP=30,W=190;let x,y,vx=0,vy=0,rz=0,ry=0,rx=0,vr=0,spin=0,drag=null,ax;
 function init(){ax=S.clientWidth/2;x=ax+70;y=TOP+L-25}
 init();addEventListener('resize',init);
 function drop(){x=ax+110;y=TOP-260;vx=-2;vy=0}
@@ -329,7 +329,7 @@ function draw(t){acc+=Math.min(50,t-last);last=t;while(acc>16){step();acc-=16}
  const a=rz*Math.PI/180,c=Math.cos(rx*Math.PI/180),hx=x-18*c*Math.sin(a),hy=y+18*c*Math.cos(a),ex=hx+16*Math.sin(a),ey=hy-16*Math.cos(a);
  const g=((ry%180)+180)%180;glares.forEach(e=>e.style.backgroundPosition=`${(g/180*300-100).toFixed(0)}% 0`);
  const kx=ex+22*Math.sin(a),ky=ey-22*Math.cos(a),deg=rz.toFixed(1);
- C.innerHTML=rope(kx,ky)+`<g transform="translate(${kx} ${ky}) rotate(${deg})"><rect x="-13" y="-7" width="26" height="16" rx="4" fill="#cfcfcf" stroke="#555"/><rect x="-9" y="-4" width="18" height="3" rx="1.5" fill="#fff"/><rect x="-5" y="9" width="10" height="9" rx="3" fill="#aaa" stroke="#555"/></g>`+metal((hx+ex)/2,(hy+ey)/2,10);
+ C.innerHTML=rope(kx,ky)+`<rect x="${ax-30}" y="${TOP-9}" width="60" height="16" rx="8" fill="#d9d9d9" stroke="#555"/><rect x="${ax-22}" y="${TOP-5}" width="44" height="3" rx="1.5" fill="#fff"/><circle cx="${ax}" cy="${TOP+1}" r="3" fill="#555"/>`+`<g transform="translate(${kx} ${ky}) rotate(${deg})"><rect x="-13" y="-7" width="26" height="16" rx="4" fill="#cfcfcf" stroke="#555"/><rect x="-9" y="-4" width="18" height="3" rx="1.5" fill="#fff"/><rect x="-5" y="9" width="10" height="9" rx="3" fill="#aaa" stroke="#555"/></g>`+metal((hx+ex)/2,(hy+ey)/2,10);
  requestAnimationFrame(draw)}
 requestAnimationFrame(t=>{last=t;draw(t)});
 })();
