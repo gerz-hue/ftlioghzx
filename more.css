@@ -53,3 +53,29 @@ header.nav .logo span:after{font-size:31px}
 .photo-card:has(.ryo) img{inset:auto!important;top:0!important;left:-30%!important;width:154%!important;max-width:none!important;height:auto!important;mix-blend-mode:normal;z-index:1}
 .photo-card .ryo{padding-top:60px!important}
 .photo-card:has(.ryo){-webkit-backdrop-filter:none;backdrop-filter:none}
+.photo-card:has(.ryo){height:calc((100vw - 32px) * 1.3);max-height:440px}
+.photo-card:has(.ryo) img{left:-17%!important;width:108%!important}
+
+/* bar TL */
+.tl+.tl{margin-top:22px}
+.tl p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0}
+.tl strong{font:700 15px/1.2 var(--font);text-transform:uppercase}
+.tl em{font:700 20px/1 var(--font);font-style:normal}
+.tl>span{display:block;color:var(--mute);font-size:14px;margin-top:8px}
+.tbar{display:block;height:14px;margin-top:10px;border-radius:99px;border:1px solid var(--line);padding:2px}
+.tbar u{display:block;height:100%;width:100%;border-radius:99px;background:var(--fg);transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.tl.half u{width:55%;background:repeating-linear-gradient(-45deg,var(--fg) 0 5px,transparent 5px 9px)}
+.tl.wait u{width:0}
+
+/* menu: tombol melar jadi panel */
+a,button{-webkit-tap-highlight-color:transparent}
+.menu.radial{background:rgba(0,0,0,.55)}
+.menu.radial .ring{display:none}
+.menu.radial nav{position:fixed;right:18px;left:auto;top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:230px;height:auto;display:flex;flex-direction:column;gap:4px;padding:10px 10px 76px;background:#fff;border-radius:29px;animation:melar .45s cubic-bezier(.22,1,.36,1) both;transition:clip-path .3s cubic-bezier(.6,0,.4,1)}
+@keyframes melar{from{clip-path:inset(calc(100% - 58px) 0 0 calc(100% - 58px) round 29px)}to{clip-path:inset(0 0 0 0 round 29px)}}
+.menu.radial nav a,.menu.radial.closing nav a{position:static;width:auto;height:52px;flex-direction:row;justify-content:flex-start;gap:14px;padding:0 18px;border:0;border-radius:19px;background:transparent;color:#111;transform:none!important;opacity:1;animation:none!important}
+.menu.radial nav a span{font-size:13px}
+.menu.radial nav a[aria-current],.menu.radial nav a:active{background:#111;color:#fff}
+.menu.radial.closing nav{animation:none;clip-path:inset(calc(100% - 58px) 0 0 calc(100% - 58px) round 29px)}
+.menu.radial #menuClose{right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#111;color:#fff}
+.tl p strong,.tl p em{color:var(--fg)}

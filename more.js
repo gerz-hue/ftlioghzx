@@ -65,3 +65,8 @@
   document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { lang(b.dataset.lang); }); });
   if (document.querySelector('[data-lang="id"].on')) lang('id');
 })();
+
+/* bar TL ngisi pas kelihatan */
+(function(){var l=document.querySelectorAll('.tl');if(!l.length||!window.IntersectionObserver)return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('wait');o.unobserve(e.target)}})},{threshold:1});
+l.forEach(function(t){t.classList.add('wait');o.observe(t)});})();

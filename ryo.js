@@ -10,7 +10,7 @@
   var g=dot.getContext('2d'), gr=g.createRadialGradient(128,128,0,128,128,128);
   [[0,1],[.2,.95],[.4,.7],[.6,.38],[.8,.12],[1,0]].forEach(function(k){gr.addColorStop(k[0],'rgba(0,0,0,'+k[1]+')')});g.fillStyle=gr;g.fillRect(0,0,256,256);
   var W=0,H=0,d=1,ready=false,run=false,last=0,down=null,held=false,tg={x:0,y:0},a={x:0,y:0},b={x:0,y:0},r=0,full=false,p=0,tap={x:0,y:0};
-  alt.onload=function(){ready=false;kick()}; alt.src='img/ryo-alt.webp';
+  alt.onload=function(){ready=false;kick()}; alt.src='img/ryo3-mono.webp';
   function world(w,h){
     o.fillStyle='#0b0b0b';o.fillRect(0,0,w,h);
     o.strokeStyle='#fff';o.lineWidth=3;

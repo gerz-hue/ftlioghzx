@@ -1,3 +1,5 @@
+/* alamat lama .html dirapikan */
+if(/ghzxsx\.my\.id$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);
 
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -346,7 +348,7 @@ requestAnimationFrame(t=>{last=t;draw(t)});
     var a=e.target.closest('a[href]');
     if(!a||a.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey)return;
     var url=a.getAttribute('href');
-    if(!/^[a-z]+\.html$/.test(url))return;
+    if(!/^(\.\/|about|works|workflow|contact)$/.test(url))return;
     e.preventDefault();e.stopPropagation();
     if(busy)return;
     if(a.getAttribute('aria-current')){close();return;}
