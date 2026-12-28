@@ -1,0 +1,124 @@
+.bighead{margin:6px 0 22px;font:900 clamp(2.8rem,15vw,6rem)/.92 system-ui,sans-serif;letter-spacing:-.04em;text-transform:uppercase}
+.bighead span{display:block}
+.bighead span+span{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+/* about: foto jadi pembuka */
+@media(max-width:800px){#about .about{display:flex;flex-direction:column;gap:20px}#about .about>.col{display:contents}#about .photo-card{order:-1}}
+/* demo terjemahan */
+.demo{margin:0 0 24px;border:1px solid rgba(128,128,128,.35);border-radius:22px;padding:18px;background:rgba(128,128,128,.08)}
+.demo small{font:700 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.demo .box{margin-top:12px;border:2px solid var(--fg);border-radius:14px;padding:16px;min-height:84px;font:600 16px/1.5 var(--mono)}
+.demo .box b{display:inline-block;font-size:11px;padding:2px 8px;margin-bottom:8px;border-radius:6px;background:var(--fg);color:var(--bg)}
+.demo .box p{margin:0;min-height:48px;color:var(--fg)}
+/* nama raksasa di footer */
+.footname{display:flex;justify-content:center;overflow:hidden;font:900 27vw/.9 system-ui,sans-serif;letter-spacing:-.05em;padding:24px 0 6px;user-select:none}
+.footname i{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--fg);opacity:.55}
+
+/* tombol WA melayang dibuang: WA sudah ada di footer dan Contact */
+.fab{display:none!important}
+
+/* wordmark: logo G tanpa latar sebagai huruf pertama -> [G]hAzx */
+header.nav .logo{gap:1px;align-items:baseline}
+header.nav .logo b{display:block;width:30px;height:24px;background:none;border-radius:0;overflow:visible;flex:none;align-self:baseline}
+header.nav .logo b::before,header.nav .logo b::after{content:none}
+header.nav .logo .gmark{width:30px;height:24px;background:var(--fg);filter:none;transform:translateY(1px)}
+header.nav .logo:hover .gmark{transform:translateY(1px) rotate(-8deg)}
+header.nav .logo span:before{content:"h";font-size:29px}
+header.nav .logo span:after{font-size:31px}
+
+/* font statis (tanpa kontur tumpuk) untuk teks garis tepi, biar rapi di semua HP */
+@font-face{font-family:"GZ Outline";src:url(fonts/outline.woff) format("woff");font-weight:100 900;font-display:swap}
+.bigname,.bigname .line,.footname,.footname i,.bighead,.bighead span,.giant div,.giant div span{font-family:"GZ Outline",system-ui,sans-serif}
+.bigname{letter-spacing:-.005em;font-size:clamp(3rem,15.5vw,7rem)}
+.bighead,.giant div{letter-spacing:-.005em}
+.footname{letter-spacing:0;font-size:25vw}
+
+/* pindah halaman: dorong ke atas */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:dorong-keluar .45s cubic-bezier(.32,.72,0,1) both;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:dorong-masuk .45s cubic-bezier(.32,.72,0,1) both;mix-blend-mode:normal}
+}
+@keyframes dorong-keluar{to{transform:translateY(-22%);opacity:.25}}
+@keyframes dorong-masuk{from{transform:translateY(100%)}}
+
+/* kartu Ryo */
+.photo-card:has(.ryo){min-height:540px}
+.photo-card .ryo{position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;z-index:3;margin:0!important;padding:110px 24px 26px;color:#fff;text-align:left;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.55) 40%,rgba(0,0,0,.94))}
+.ryo .oshi{display:inline-block;rotate:-5deg;margin-bottom:2px;font:italic 700 22px/1.2 Georgia,serif}
+.ryo b{display:block;font-size:40px;line-height:1.05;letter-spacing:-.03em}
+.ryo small{display:block;margin-top:8px;font-size:13px;color:#ddd}
+.ryo p{margin:10px 0 0;font-size:14px;line-height:1.5;color:#bbb;max-width:30ch}
+.photo-card:has(.ryo){min-height:0;height:calc((100vw - 32px) * 1.38);max-height:460px}
+.photo-card .oshi-bg{position:absolute;right:8px;top:20px;writing-mode:vertical-rl;white-space:nowrap;color:#0b0b0b;font:900 64px/1 var(--font);letter-spacing:-.02em}
+.photo-card:has(.ryo) img{inset:auto!important;top:0!important;left:-30%!important;width:154%!important;max-width:none!important;height:auto!important;mix-blend-mode:normal;z-index:1}
+.photo-card .ryo{padding-top:60px!important}
+.photo-card:has(.ryo){-webkit-backdrop-filter:none;backdrop-filter:none}
+.photo-card:has(.ryo){height:calc((100vw - 32px) * 1.3);max-height:440px}
+.photo-card:has(.ryo) img{left:-17%!important;width:108%!important}
+
+/* bar TL */
+.tl+.tl{margin-top:22px}
+.tl p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0}
+.tl strong{font:700 15px/1.2 var(--font);text-transform:uppercase}
+.tl em{font:700 20px/1 var(--font);font-style:normal}
+.tl>span{display:block;color:var(--mute);font-size:14px;margin-top:8px}
+.tbar{display:block;height:14px;margin-top:10px;border-radius:99px;border:1px solid var(--line);padding:2px}
+.tbar u{display:block;height:100%;width:100%;border-radius:99px;background:var(--fg);transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.tl.half u{width:55%;background:repeating-linear-gradient(-45deg,var(--fg) 0 5px,transparent 5px 9px)}
+.tl.wait u{width:0}
+
+/* menu: tombol melar jadi panel */
+a,button{-webkit-tap-highlight-color:transparent}
+.menu.radial{background:rgba(0,0,0,.55)}
+.menu.radial .ring{display:none}
+.menu.radial nav{position:fixed;right:18px;left:auto;top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:230px;height:auto;display:flex;flex-direction:column;gap:4px;padding:10px 10px 76px;background:#fff;border-radius:29px;animation:melar .45s cubic-bezier(.22,1,.36,1) both;transition:clip-path .3s cubic-bezier(.6,0,.4,1)}
+@keyframes melar{from{clip-path:inset(calc(100% - 58px) 0 0 calc(100% - 58px) round 29px)}to{clip-path:inset(0 0 0 0 round 29px)}}
+.menu.radial nav a,.menu.radial.closing nav a{position:static;width:auto;height:52px;flex-direction:row;justify-content:flex-start;gap:14px;padding:0 18px;border:0;border-radius:19px;background:transparent;color:#111;transform:none!important;opacity:1;animation:none!important}
+.menu.radial nav a span{font-size:13px}
+.menu.radial nav a[aria-current],.menu.radial nav a:active{background:#111;color:#fff}
+.menu.radial.closing nav{animation:none;clip-path:inset(calc(100% - 58px) 0 0 calc(100% - 58px) round 29px)}
+.menu.radial #menuClose{right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#111;color:#fff}
+.tl p strong,.tl p em{color:var(--fg)}
+/* contoh: rail kiri */
+#menuBtn,#menu{display:none!important}
+body{padding-left:58px}
+.rail{position:fixed;left:7px;top:10px;bottom:10px;width:50px;z-index:120;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(#262626f2,#101010f2 50%,#222222f2);box-shadow:0 10px 30px #0008;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.rail.hide{transform:translateX(-64px)}
+body{transition:padding .35s cubic-bezier(.22,1,.36,1)}
+body.wide{padding-left:0}
+.rail a{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#ddd;z-index:1}
+.rail a svg{width:19px;height:19px}
+.rail .logo2{margin-bottom:8px}.rail .logo2 img{width:28px}
+.rail .wa{margin-top:auto}
+.rail .dot{position:absolute;left:5px;top:0;width:38px;height:38px;border-radius:50%;background:#fff;transition:transform .42s cubic-bezier(.34,1.4,.64,1)}
+.rail a.on{color:#111}
+.rail .tip{position:absolute;left:52px;top:0;padding:5px 11px;border-radius:99px;background:#fff;color:#111;font:700 11px var(--mono);white-space:nowrap;animation:tipin .35s both;transition:opacity .3s;box-shadow:0 6px 16px #0007}
+@keyframes tipin{from{opacity:0;transform:translateX(-10px)}}
+main{animation:none}
+main.pop{animation:pop .5s ease both}
+@keyframes pop{from{opacity:0;filter:blur(6px);transform:translateY(14px)}}
+.rail .wa,.rail .logo2{display:none}.rail{justify-content:center}
+/* rail diam saat transisi halaman */
+.rail{view-transition-name:rail}
+::view-transition-group(rail){animation:none;z-index:100}
+::view-transition-old(rail){display:none}
+::view-transition-new(rail){animation:none}
+.rail{top:0;bottom:0;margin:auto 0;height:max-content;padding:6px 0}
+body,body.wide{padding-left:0}main .wrap,footer .wrap{padding-left:66px}
+/* header diam saat transisi halaman */
+header.nav{view-transition-name:topbar}
+::view-transition-group(topbar){animation:none;z-index:90}
+::view-transition-old(topbar){display:none}
+::view-transition-new(topbar){animation:none}
+.bigname{font-size:clamp(2.6rem,14.6vw,7.5rem)}
+
+/* header solid biar isi gak nabrak */
+header.nav{background:linear-gradient(var(--bg) 0 80%,transparent)!important;padding-bottom:10px!important}
+
+/* dock bawah */
+.rail{top:auto;bottom:12px;left:0;right:0;margin:0 auto;width:max-content;height:50px;flex-direction:row;padding:0 8px;gap:10px}
+.rail.hide{transform:translateY(80px)}
+.rail .dot{left:0;top:5px}
+.rail .tip{left:50%;top:-34px;translate:-50% 0}
+main .wrap,footer .wrap{padding-left:18px}
+footer{padding-bottom:74px}

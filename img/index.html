@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GhAzx - Penerjemah Game & Admin GhAzxGame</title>
+<meta name="description" content="GhAzx - penerjemah game dan admin GhAzxGame. Game terjemahan Bahasa Indonesia dibagikan lewat channel WhatsApp dan website.">
+<link rel="canonical" href="https://ghzxsx.my.id/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GhAzx - Game Translator">
+<meta property="og:description" content="Game terjemahan Bahasa Indonesia lewat channel WhatsApp dan website GhAzxGame.">
+<meta property="og:url" content="https://ghzxsx.my.id/">
+<meta property="og:image" content="https://ghzxsx.my.id/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://ghzxsx.my.id/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/img/favicon-192.png" sizes="192x192">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="enhance.css">
+<link rel="stylesheet" href="extra.css">
+<link rel="stylesheet" href="more.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <p>WELCOME TO MY</p>
+  <div class="word"></div>
+  <div class="bar"><i></i></div><small>0%</small>
+</div>
+<script>try{if(sessionStorage.getItem('intro'))document.getElementById('intro').remove()}catch(e){}</script>
+
+<div class="aura" aria-hidden="true"></div><span class="amb a1" aria-hidden="true"></span><span class="amb a2" aria-hidden="true"></span><canvas id="stars" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3zM4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5zM14 3v5h5"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 18h7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-radial" viewBox="0 0 24 24"><circle cx="17" cy="12" r="2.5"/><circle cx="7" cy="5" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="7" cy="19" r="1.8"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10V6a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7c-3 0-4.5-1.5-6-4l-1.4-2.6a1.5 1.5 0 0 1 2.4-1.7L8 14"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm-3.2 5.1c.3-.2.7-.2.9.1l.9 1.9c.1.2.1.5-.1.7l-.7.8c.6 1.2 1.6 2.2 2.9 2.9l.8-.8c.2-.2.5-.3.7-.1l1.9.9c.3.1.4.5.2.8-.5 1.2-1.7 1.8-3 1.4-3-.9-5.3-3.2-6.1-6-.3-1.1.2-2.3 1.4-2.8z"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21.4 3.3 2.9 10.5c-1 .4-1 1.7.1 2l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.5-2.4 4.7 3.4c.7.5 1.6.1 1.8-.7L23.5 5c.2-1-.7-1.9-2.1-1.7zM9.3 13.6l8.3-5.1c.2-.1.4.1.2.3l-6.8 6.3-.3 3.2-1.4-4.7z"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.1a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9a6.1 6.1 0 1 0 5.3 6V8.9a7.4 7.4 0 0 0 4.3 1.4V7.1a4.3 4.3 0 0 1-4.3-5.1z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.5-3.4h-3.3V8.3c0-1 .4-1.7 1.8-1.7h1.6V3.5c-.3 0-1.3-.2-2.5-.2-2.5 0-4.1 1.5-4.1 4.2v2.9H7.5v3.4h2.8V22h3.2z"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></symbol>
+    <symbol id="g-tile" viewBox="0 0 44 54"><rect x="3" y="3" width="38" height="40" rx="13" fill="#fff" stroke="#111" stroke-width="2.2"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="./" class="logo" aria-label="GhAzx"><b><i class="gmark"></i></b><span>GHAZX</span></a>
+    <div class="tools">
+      <button class="round" id="themeBtn" type="button" aria-label="Toggle theme"><svg class="i theme-sun"><use href="#i-sun"/></svg><svg class="i theme-moon"><use href="#i-moon"/></svg></button>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="id">ID</button></div>
+    </div>
+  </div>
+</header>
+<button class="round rbtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg class="i"><use href="#i-radial"/></svg></button>
+
+<div class="menu radial" id="menu" hidden>
+  <div class="wrap">
+    <div class="top"><span class="label">Menu</span><button class="round" id="menuClose" type="button" aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <nav>
+<i class="ring" aria-hidden="true"></i>
+<a href="./" aria-current="page" style="--x:0px;--y:-215px;--d:0ms"><svg class="i"><use href="#i-web"/></svg><span data-id="Beranda">Home</span></a>
+<a href="about" style="--x:-82px;--y:-199px;--d:40ms"><svg class="i"><use href="#i-hand"/></svg><span data-id="Tentang">About</span></a>
+<a href="works" style="--x:-152px;--y:-152px;--d:80ms"><svg class="i"><use href="#i-code"/></svg><span data-id="Karya">Works</span></a>
+<a href="workflow" style="--x:-199px;--y:-82px;--d:120ms"><svg class="i"><use href="#i-term"/></svg><span data-id="Alur Kerja">Workflow</span></a>
+<a href="contact" style="--x:-215px;--y:0px;--d:160ms"><svg class="i"><use href="#i-send"/></svg><span data-id="Kontak">Contact</span></a>
+</nav>
+  </div>
+</div>
+
+<main>
+<div class="hero band" id="home">
+    <div class="wrap">
+      <div id="kstage"><svg aria-hidden="true"><g id="chain"></g></svg>
+        <div id="key"><div class="kface"><img src="img/geri.webp" width="520" height="842" alt="GhAzx wearing a motorcycle helmet" draggable="false"><div class="poster" aria-hidden="true"><em>GHAZX</em><b>GERI<br>RAMADAN</b><strong>TRANSLATOR</strong></div></div><div class="kface kback"><span>Geri Ramadan</span><span>GhAzx</span><span>Game Translator</span><span>Web Builder</span></div></div>
+      </div>
+      <p class="khint" data-id="Tarik, ayun, atau geser ke samping buat muter">Pull it, swing it, flick sideways to spin</p>
+      <div class="stage">
+        <h1 class="bigname" aria-label="Geri Ramadan"><span>GERI</span><span class="line">RAMADAN</span></h1>
+        <p class="role" data-id="Penerjemah Game &amp; Pembuat Web">Game Translator &amp; Web Builder</p>
+      </div>
+      <div class="codebox"><div class="cb-top"><i></i><i></i><i></i><span>ghazx.js</span></div><pre class="codeline" id="codeline" aria-label="Code snippet: a profile object with name GhAzx, role Game Translator, channel GhAzxGame, language Indonesian"></pre></div>
+      <p class="lede" data-id="Aku menerjemahkan game ke bahasa Indonesia dan membagikannya lewat channel WhatsApp dan website, supaya lebih banyak pemain bisa menikmatinya dalam bahasa sendiri.">I translate games into Indonesian and share them through a WhatsApp channel and a website, so more players can enjoy them in their own language.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://whatsapp.com/channel/0029Vb9iRI29sBIERoASl93q" target="_blank" rel="noopener noreferrer"><span data-id="Gabung channel">Join channel</span><svg class="i"><use href="#i-out"/></svg></a>
+        <a class="btn out" href="works"><span data-id="Lihat karya">See my work</span></a>
+      </div>
+      <div class="ticker" aria-hidden="true"><div class="track"><div class="grp"><span>RPG Maker MV/MZ</span><span>Unity</span><span>Godot</span><span>EN &rarr; ID</span><span>JP &rarr; ID</span><span>TL 100%</span><span>Partial TL</span></div><div class="grp"><span>RPG Maker MV/MZ</span><span>Unity</span><span>Godot</span><span>EN &rarr; ID</span><span>JP &rarr; ID</span><span>TL 100%</span><span>Partial TL</span></div></div></div>
+      <div class="status">
+        <div><span class="live" data-id="Admin GhAzxGame">Admin of GhAzxGame</span><span><b>EN &middot; JP</b>&nbsp;&rarr;&nbsp;<b>ID</b></span></div>
+        <div><span data-id="Untuk pemain Indonesia">For Indonesian players</span><span><span data-id="Gulir">Scroll down</span><svg class="i"><use href="#i-down"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+
+  </main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> GhAzx &middot; GhAzxGame</span>
+    <div class="socials">
+      <a class="wa" href="https://whatsapp.com/channel/0029Vb9iRI29sBIERoASl93q" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp channel"><svg class="i fill"><use href="#i-wa"/></svg></a>
+      <a class="tg" href="https://t.me/rinesx" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg class="i fill"><use href="#i-tg"/></svg></a>
+      <a class="tt" href="https://www.tiktok.com/@ghazxx" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="i fill"><use href="#i-tt"/></svg></a>
+      <a class="fb" href="https://www.facebook.com/share/195N5ENkVe/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="i fill"><use href="#i-fb"/></svg></a>
+    </div>
+    <a href="#" class="btn out sm"><span data-id="Ke atas">Back to top</span></a>
+  </div>
+</footer>
+
+<a class="fab" href="https://whatsapp.com/channel/0029Vb9iRI29sBIERoASl93q" target="_blank" rel="noopener noreferrer"><svg class="i fill"><use href="#i-wa"/></svg><span class="sr" data-id="Gabung channel">Join channel</span></a>
+
+<script src="app.js"></script>
+<script src="extra.js"></script>
+<script src="more.js"></script>
+<script src="enhance.js"></script>
+</body>
+</html>
