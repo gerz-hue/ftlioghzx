@@ -35,8 +35,10 @@
     x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,cv.width,cv.height);
     if(ready&&(r>1||p>0)){
       x.setTransform(d,0,0,d,0,0);
-      circle(a,r);circle({x:(a.x+b.x)/2,y:(a.y+b.y)/2},r*.85);circle(b,r*.7);
       circle(tap,e*Math.hypot(W,H)*5);
+      /* sudah mono: kuas menghapus, jadi warna asli kelihatan */
+      x.globalCompositeOperation=full?'destination-out':'source-over';
+      circle(a,r);circle({x:(a.x+b.x)/2,y:(a.y+b.y)/2},r*.85);circle(b,r*.7);
       x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';x.drawImage(cache,0,0);
     }
     var moving=held||r>1||(full?p<1:p>0);
