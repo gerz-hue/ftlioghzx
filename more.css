@@ -31,3 +31,12 @@ header.nav .logo span:after{font-size:31px}
 .bigname{letter-spacing:-.005em;font-size:clamp(3rem,15.5vw,7rem)}
 .bighead,.giant div{letter-spacing:-.005em}
 .footname{letter-spacing:0;font-size:25vw}
+
+/* pindah halaman: dorong ke atas */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:dorong-keluar .6s cubic-bezier(.7,0,.25,1) both;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:dorong-masuk .6s cubic-bezier(.7,0,.25,1) both;mix-blend-mode:normal}
+}
+@keyframes dorong-keluar{to{transform:translateY(-100%)}}
+@keyframes dorong-masuk{from{transform:translateY(100%)}}

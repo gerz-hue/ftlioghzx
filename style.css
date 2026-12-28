@@ -322,7 +322,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; a
 /* page transition */
 main,footer{transition:opacity .28s ease,transform .28s ease}
 main{animation:pin .55s cubic-bezier(.22,1,.36,1) backwards}
-body.leaving main,body.leaving footer{opacity:0;transform:translateY(-14px)}
 @keyframes pin{from{opacity:0;transform:translateY(22px)}}
 
 /* hero tanpa pill jatuh */

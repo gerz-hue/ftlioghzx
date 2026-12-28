@@ -351,7 +351,7 @@ requestAnimationFrame(t=>{last=t;draw(t)});
     if(busy)return;
     if(a.getAttribute('aria-current')){close();return;}
     busy=true;
-    close(function(){document.body.classList.add('leaving');setTimeout(function(){location.href=url;},280);});
+    close(function(){location.href=url;});
   },true);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){e.stopPropagation();close();}},true);
   window.addEventListener('pageshow',function(){busy=false;document.body.classList.remove('leaving');});

@@ -75,29 +75,4 @@
     d.animate([{ scale: '.4', opacity: .9 }, { scale: '4', opacity: 0 }], { duration: 550, easing: out }).onfinish = function () { d.remove(); };
   });
 
-  // tirai dengan nama halaman
-  var names = { 'index.html': 'Home', 'about.html': 'About', 'works.html': 'Works', 'workflow.html': 'Workflow', 'contact.html': 'Contact' };
-  var next = '';
-  function curtain(name) {
-    var c = document.createElement('div'); c.id = 'curtain'; c.innerHTML = '<span></span>';
-    c.firstChild.textContent = name; body.appendChild(c); return c;
-  }
-  window.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href]');
-    if (a) next = names[a.getAttribute('href')] || '';
-  }, true);
-  new MutationObserver(function () {
-    if (!body.classList.contains('leaving') || !next || document.getElementById('curtain')) return;
-    var c = curtain(next);
-    c.animate({ clipPath: ['circle(0% at 90% 92%)', 'circle(150% at 90% 92%)'] }, { duration: 280, easing: 'ease-in', fill: 'forwards' });
-    try { sessionStorage.setItem('curtain', next); } catch (e) {}
-  }).observe(body, { attributes: true, attributeFilter: ['class'] });
-  var from = '';
-  try { from = sessionStorage.getItem('curtain'); sessionStorage.removeItem('curtain'); } catch (e) {}
-  if (from) {
-    var c = curtain(from);
-    c.firstChild.animate({ translate: ['0 0', '0 -40px'], opacity: [1, 0] }, { duration: 420, delay: 180, fill: 'forwards' });
-    c.animate({ clipPath: ['inset(0 0 0% 0)', 'inset(0 0 100% 0)'] }, { duration: 650, delay: 230, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' }).onfinish = function () { c.remove(); };
-  }
-  addEventListener('pageshow', function (e) { if (e.persisted) { var c = document.getElementById('curtain'); if (c) c.remove(); } });
 })();
