@@ -79,3 +79,35 @@ a,button{-webkit-tap-highlight-color:transparent}
 .menu.radial.closing nav{animation:none;clip-path:inset(calc(100% - 58px) 0 0 calc(100% - 58px) round 29px)}
 .menu.radial #menuClose{right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#111;color:#fff}
 .tl p strong,.tl p em{color:var(--fg)}
+/* contoh: rail kiri */
+#menuBtn,#menu{display:none!important}
+body{padding-left:58px}
+.rail{position:fixed;left:7px;top:10px;bottom:10px;width:50px;z-index:120;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(#262626f2,#101010f2 50%,#222222f2);box-shadow:0 10px 30px #0008;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.rail.hide{transform:translateX(-64px)}
+body{transition:padding .35s cubic-bezier(.22,1,.36,1)}
+body.wide{padding-left:0}
+.rail a{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#ddd;z-index:1}
+.rail a svg{width:19px;height:19px}
+.rail .logo2{margin-bottom:8px}.rail .logo2 img{width:28px}
+.rail .wa{margin-top:auto}
+.rail .dot{position:absolute;left:5px;top:0;width:38px;height:38px;border-radius:50%;background:#fff;transition:transform .42s cubic-bezier(.34,1.4,.64,1)}
+.rail a.on{color:#111}
+.rail .tip{position:absolute;left:52px;top:0;padding:5px 11px;border-radius:99px;background:#fff;color:#111;font:700 11px var(--mono);white-space:nowrap;animation:tipin .35s both;transition:opacity .3s;box-shadow:0 6px 16px #0007}
+@keyframes tipin{from{opacity:0;transform:translateX(-10px)}}
+main{animation:none}
+main.pop{animation:pop .5s ease both}
+@keyframes pop{from{opacity:0;filter:blur(6px);transform:translateY(14px)}}
+.rail .wa,.rail .logo2{display:none}.rail{justify-content:center}
+/* rail diam saat transisi halaman */
+.rail{view-transition-name:rail}
+::view-transition-group(rail){animation:none;z-index:100}
+::view-transition-old(rail){display:none}
+::view-transition-new(rail){animation:none}
+.rail{top:0;bottom:0;margin:auto 0;height:max-content;padding:6px 0}
+body,body.wide{padding-left:0}main .wrap,footer .wrap{padding-left:66px}
+/* header diam saat transisi halaman */
+header.nav{view-transition-name:topbar}
+::view-transition-group(topbar){animation:none;z-index:90}
+::view-transition-old(topbar){display:none}
+::view-transition-new(topbar){animation:none}
+.bigname{font-size:clamp(2.6rem,14.6vw,7.5rem)}

@@ -417,3 +417,17 @@ requestAnimationFrame(t=>{last=t;draw(t)});
     setTimeout(ready,350);setTimeout(function(){el.remove()},900);
   })(t0);
 })();
+;(function(){
+var cur=(location.pathname.split('/').pop()||'index').replace('.html','')||'index';
+var items=[['index','./','i-web','Home'],['about','about','i-hand','About'],['works','works','i-code','Works'],['workflow','workflow','i-term','Workflow'],['contact','contact','i-send','Contact']];
+var r=document.createElement('nav');r.className='rail';
+r.innerHTML='<a class="logo2" href="./"><img src="img/g-putih.png" alt="G"></a><i class="dot"></i>'+items.map(function(a){return '<a data-p="'+a[0]+'" href="'+a[1]+'" aria-label="'+a[3]+'"><svg class="i"><use href="#'+a[2]+'"/></svg></a>'}).join('')+'<a class="wa" href="https://t.me/rinesx" aria-label="Telegram"><svg class="i"><use href="#i-send"/></svg></a>';
+document.body.appendChild(r);
+var dot=r.querySelector('.dot'),main=document.querySelector('main');
+function on(a,tip){r.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);var t=x.querySelector('.tip');if(t)t.remove()});dot.style.transform='translateY('+a.offsetTop+'px)';
+ if(tip){var s=document.createElement('span');s.className='tip';s.textContent=a.getAttribute('aria-label');a.appendChild(s);setTimeout(function(){s.style.opacity=0},1300)}}
+var me=r.querySelector('[data-p="'+cur+'"]');if(me){dot.style.transition='none';on(me,true);dot.offsetHeight;dot.style.transition=''}
+main.classList.add('pop');
+r.addEventListener('click',function(e){var a=e.target.closest('a[data-p]');if(!a)return;e.preventDefault();e.stopPropagation();on(a,true);setTimeout(function(){location.href=a.getAttribute('href')},380)},true);
+var last=scrollY;addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-last)<6)return;var h=y>last&&y>80;r.classList.toggle('hide',h);document.body.classList.toggle('wide',h);last=y},{passive:true});
+})();
