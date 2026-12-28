@@ -42,22 +42,28 @@
   // judul naik per huruf, lalu teksnya dikembalikan utuh
   function letters(root) {
     var n = 0;
-    root.querySelectorAll('h1,h2.h-big,.bighead span').forEach(function (h) {
+    var anim = function (i) {
+      i.getAnimations().forEach(function (a) { a.cancel(); });
+      i.animate([{ opacity: 0, translate: '0 .7em' }, { opacity: 1, translate: '0 0' }], { duration: 420, delay: 22 * n++, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    };
+    // huruf dipecah sekali aja dan dibiarkan, biar teks gak disusun ulang (nyentak)
+    root.querySelectorAll('h1,h2.h-big,.bighead>span').forEach(function (h) {
+      var done = h.querySelectorAll('.hrf');
+      if (done.length) return done.forEach(anim);
       var walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), list = [], t;
       while ((t = walk.nextNode())) if (t.textContent.trim()) list.push(t);
       list.forEach(function (t) {
-        var box = document.createElement('span'), text = t.textContent;
-        text.split(/(\s+)/).forEach(function (w) {
+        var box = document.createElement('span');
+        t.textContent.split(/(\s+)/).forEach(function (w) {
           if (!w.trim()) return box.append(w);
-          var ws = document.createElement('span'); ws.style.whiteSpace = 'nowrap';
+          var ws = document.createElement('span'); ws.style.whiteSpace = 'nowrap'; ws.style.display = 'inline';
           w.split('').forEach(function (c) {
-            var i = document.createElement('span'); i.textContent = c; i.style.display = 'inline-block'; ws.append(i);
-            i.animate([{ opacity: 0, translate: '0 .7em' }, { opacity: 1, translate: '0 0' }], { duration: 420, delay: 22 * n++, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+            var i = document.createElement('span'); i.className = 'hrf'; i.textContent = c; i.style.display = 'inline-block'; ws.append(i); anim(i);
           });
           box.append(ws);
         });
+        box.style.display = 'inline';
         t.replaceWith(box);
-        setTimeout(function () { if (box.isConnected) box.replaceWith(document.createTextNode(text)); }, 1600);
       });
     });
   }

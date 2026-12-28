@@ -69,14 +69,74 @@
     });
   });
 
-  // gelombang di titik tap
-  addEventListener('pointerdown', function (e) {
-    if (!e.target.closest('a,button')) return;
-    var d = document.createElement('i'); d.className = 'ripple';
-    d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px'; body.appendChild(d);
-    d.animate([{ scale: '.4', opacity: .9 }, { scale: '4', opacity: 0 }], { duration: 550, easing: out }).onfinish = function () { d.remove(); };
-  });
+  // percikan pixel: pas dipencet dan ngikutin jari pas digeser
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var hidup = 0, akhir = 0;
+    var px = function (x, y, jarak, besar, lama) {
+      if (hidup > 40) return; hidup++;
+      var d = document.createElement('i'); d.className = 'px';
+      d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + besar + 'px;height:' + besar + 'px';
+      body.appendChild(d);
+      var a = Math.random() * 6.283, r = jarak * (.6 + Math.random() * .7);
+      d.animate([{ translate: '0 0', opacity: 1, scale: 1 }, { translate: Math.cos(a) * r + 'px ' + Math.sin(a) * r + 'px', opacity: 0, scale: .2 }],
+        { duration: lama, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }).onfinish = function () { d.remove(); hidup--; };
+    };
+    addEventListener('pointerdown', function (e) {
+      for (var i = 0; i < 10; i++) px(e.clientX, e.clientY, 46, i % 2 ? 5 : 8, 550);
+    }, { passive: true });
+    var ikut = function (x, y) {
+      var t = performance.now(); if (t - akhir < 45) return; akhir = t;
+      px(x, y, 26, 6, 480); px(x, y, 34, 4, 420);
+    };
+    // touchmove tetap jalan walau halaman lagi di-scroll
+    addEventListener('touchmove', function (e) { var t = e.touches[0]; ikut(t.clientX, t.clientY); }, { passive: true });
+    addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && e.buttons) ikut(e.clientX, e.clientY); }, { passive: true });
+  }
 
 })();
 
 ;if(navIn&&document.getAnimations)document.getAnimations().forEach(function(a){try{if(isFinite(a.effect.getComputedTiming().endTime))a.finish()}catch(e){}});
+
+/* suara pencet: beda tiap halaman, dibikin langsung pakai kode */
+(function () {
+  var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  var ctx, mati = false;
+  try { mati = localStorage.getItem('mute') === '1'; } catch (e) {}
+  // [mulai, durasi, nada awal, nada akhir, bentuk, volume]
+  var S = {
+    index: [[0, .08, 600, 180, 'square', .12]],
+    about: [[0, .07, 700, 1100, 'sine', .3], [.07, .08, 1100, 900, 'sine', .22]],
+    works: [[0, .05, 523, 523, 'square', .1], [.05, .05, 659, 659, 'square', .1], [.1, .1, 784, 784, 'square', .1]],
+    workflow: [[0, .035, 220, 220, 'square', .14], [.07, .05, 330, 330, 'square', .14]],
+    contact: [[0, .08, 880, 880, 'sine', .3], [.08, .18, 1175, 1175, 'sine', .28]]
+  };
+  function bunyi(p) {
+    if (mati) return;
+    ctx = ctx || new AC(); if (ctx.state === 'suspended') ctx.resume();
+    (S[p] || S.index).forEach(function (n) {
+      var t = ctx.currentTime + n[0], o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = n[4]; o.frequency.setValueAtTime(n[2], t); o.frequency.linearRampToValueAtTime(n[3], t + n[1]);
+      g.gain.setValueAtTime(n[5], t); g.gain.exponentialRampToValueAtTime(.001, t + n[1]);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + n[1]);
+    });
+  }
+  var tools = document.querySelector('header.nav .tools'), tombol;
+  var ikon = function () {
+    tombol.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/>' +
+      (mati ? '<path d="m16 9 6 6M22 9l-6 6"/>' : '<path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>') + '</svg>';
+    tombol.setAttribute('aria-label', mati ? 'Nyalakan suara' : 'Matikan suara');
+    tombol.setAttribute('aria-pressed', mati);
+  };
+  if (tools) {
+    tombol = document.createElement('button'); tombol.type = 'button'; tombol.className = 'round snd';
+    tools.insertBefore(tombol, tools.firstChild); ikon();
+  }
+  // capture di window: tetap kedengeran walau dock menghentikan event-nya
+  addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a,button,[role=button],.photo-card,.phone,.card');
+    if (!el) return;
+    if (el === tombol) { mati = !mati; try { localStorage.setItem('mute', mati ? '1' : '0'); } catch (x) {} ikon(); }
+    var d = el.closest('[data-p]');
+    bunyi(d ? d.dataset.p : window.page);
+  }, true);
+})();
