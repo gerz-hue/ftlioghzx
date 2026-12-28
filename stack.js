@@ -15,15 +15,30 @@
 .ts .it em{display:flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;background:#fff;color:#000;font:900 14px system-ui;margin-bottom:8px} .ts .it em svg{width:18px;height:18px} .ts .it em .fi,.ts .it em .fi path{fill:#000;stroke:none} .ts .it em .ln,.ts .it em .ln path{stroke-width:2.2;stroke:#000;fill:none} .ts .it em .ln{fill:none;stroke:#000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round} .ts .it b{display:block;font-size:14px} .ts .it small{color:#888;font-size:11px}`;
   document.head.appendChild(st);
   var net = s.querySelector('.net'), svg = net.firstChild, items = [].slice.call(s.querySelectorAll('.it'));
+  var lit = [];
   function wire() {
     if (!net.offsetWidth) return; var mid = net.offsetWidth / 2, g = net.querySelector('.grid').offsetTop;
     svg.innerHTML = items.map(function (c, i) { var y = g + c.offsetTop + c.offsetHeight / 2, left = i % 2 === 0, x = left ? c.offsetLeft + c.offsetWidth : c.offsetLeft, o = left ? -1 : 1, lane = mid + o * (4 + Math.floor(i / 2) * 3);
       var d = 'M' + mid + ' 88 V96 H' + lane + ' V' + (y - 10) + ' Q' + lane + ' ' + y + ' ' + (lane + o * 8) + ' ' + y + ' H' + x;
-      return '<path d="' + d + '"/><path class="f" style="animation-delay:' + (-i * .37) + 's" d="' + d + '"/>'; }).join('');
+      if (i === items.length - 1 && items.length % 2) d = 'M' + mid + ' 88 V' + (g + c.offsetTop);
+      return '<g data-i="' + i + '" class="' + (lit[i] || '') + '"><path pathLength="1" d="' + d + '"/><path class="f" style="animation-delay:' + (-i * .37) + 's" d="' + d + '"/></g>'; }).join('');
   }
   addEventListener('resize', wire); addEventListener('route', function () { setTimeout(wire, 200); }); setTimeout(wire, 100);
-  var io = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .35 });
-  items.forEach(function (c) { io.observe(c); });
+  // panjang kabel = posisi scroll, jadi gak pake nunggu
+  function ikut() {
+    if (!net.offsetWidth) return;
+    var tr = innerHeight * .88, mentok = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    items.forEach(function (c, i) {
+      var g = svg.querySelector('g[data-i="' + i + '"]'); if (!g) return;
+      var y = net.getBoundingClientRect().top + net.querySelector('.grid').offsetTop + c.offsetTop;
+      var p = mentok ? 1 : Math.max(0, Math.min(1, (tr - y) / 90));
+      lit[i] = p >= 1 ? 'on' : ''; g.setAttribute('class', lit[i]);
+      g.firstChild.style.strokeDashoffset = 1 - p;
+      c.classList.toggle('in', p >= 1);
+    });
+  }
+  addEventListener('scroll', ikut, { passive: true });
+  var w0 = wire; wire = function () { w0(); ikut(); };
 })();
 
 /* Works: proyek nyantol di satu kabel */
@@ -81,5 +96,28 @@
 .wk .shot{position:relative;overflow:hidden;box-sizing:border-box;flex-wrap:nowrap;padding:46px 14px 14px}
 .wk .shot>:not(img):not(svg){position:absolute;top:10px;left:10px;width:auto;height:auto;margin:0}
 .wk .shot>img{position:static;flex:0 1 44%;width:44%;min-width:0;margin:0;transform:none;translate:none;rotate:none;scale:1}`;
+  document.head.appendChild(st);
+})();
+
+(function () {
+  var st = document.createElement('style'); st.textContent = `
+.ts .net path{stroke:#aaa;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .7s ease-in-out}
+.ts .net g.on path{stroke-dashoffset:0}
+.ts .net path.f{stroke:#fff;stroke-dasharray:14 400;stroke-dashoffset:414;opacity:0;transition:opacity .3s .7s}
+.ts .net g.on path.f{opacity:1}
+.ts .it,.ts .it:nth-child(even){translate:0 0;scale:.6;transition:.45s cubic-bezier(.2,1.5,.4,1)}
+.ts .it.in{scale:1}`;
+  document.head.appendChild(st);
+})();
+
+(function () {
+  var st = document.createElement('style'); st.textContent = `
+.ts .net path{transition:none}
+.ts .grid{gap:10px 44px}
+.ts .it{display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center;padding:8px;border-radius:12px;transition:.2s}
+.ts .it em{grid-row:span 2;width:28px;height:28px;margin:0}
+.ts .it em svg{width:15px;height:15px}
+.ts .it b{font-size:12px}.ts .it small{font-size:10px}
+.ts .it:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}`;
   document.head.appendChild(st);
 })();
