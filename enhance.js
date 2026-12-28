@@ -57,7 +57,7 @@
   arts.forEach(function (a) { bloom.observe(a); });
 
   // kartu miring ikut jari
-  all('.card').forEach(function (c) {
+  all('.card:not(.photo-card)').forEach(function (c) {
     var tilt = null;
     c.addEventListener('pointerdown', function (e) {
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
