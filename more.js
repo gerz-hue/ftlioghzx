@@ -47,7 +47,7 @@
   // nama raksasa di atas footer, hurufnya naik satu-satu
   var foot = document.querySelector('footer');
   if (foot) {
-    var name = document.createElement('div'); name.className = 'bigname'; name.setAttribute('aria-hidden', 'true');
+    var name = document.createElement('div'); name.className = 'footname'; name.setAttribute('aria-hidden', 'true');
     name.innerHTML = 'GHAZX'.split('').map(function (c) { return '<i>' + c + '</i>'; }).join('');
     foot.prepend(name);
     if (!still) {

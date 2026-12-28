@@ -10,8 +10,8 @@
 .demo .box b{display:inline-block;font-size:11px;padding:2px 8px;margin-bottom:8px;border-radius:6px;background:var(--fg);color:var(--bg)}
 .demo .box p{margin:0;min-height:48px;color:var(--fg)}
 /* nama raksasa di footer */
-.bigname{display:flex;justify-content:center;overflow:hidden;font:900 27vw/.9 system-ui,sans-serif;letter-spacing:-.05em;padding:24px 0 6px;user-select:none}
-.bigname i{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--fg);opacity:.55}
+.footname{display:flex;justify-content:center;overflow:hidden;font:900 27vw/.9 system-ui,sans-serif;letter-spacing:-.05em;padding:24px 0 6px;user-select:none}
+.footname i{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--fg);opacity:.55}
 
 /* tombol WA melayang dibuang: WA sudah ada di footer dan Contact */
 .fab{display:none!important}
@@ -24,3 +24,10 @@ header.nav .logo .gmark{width:30px;height:24px;background:var(--fg);filter:none;
 header.nav .logo:hover .gmark{transform:translateY(1px) rotate(-8deg)}
 header.nav .logo span:before{content:"h";font-size:29px}
 header.nav .logo span:after{font-size:31px}
+
+/* font statis (tanpa kontur tumpuk) untuk teks garis tepi, biar rapi di semua HP */
+@font-face{font-family:"GZ Outline";src:url(fonts/outline.woff) format("woff");font-weight:100 900;font-display:swap}
+.bigname,.bigname .line,.footname,.footname i,.bighead,.bighead span,.giant div,.giant div span{font-family:"GZ Outline",system-ui,sans-serif}
+.bigname{letter-spacing:-.005em;font-size:clamp(3rem,15.5vw,7rem)}
+.bighead,.giant div{letter-spacing:-.005em}
+.footname{letter-spacing:0;font-size:25vw}
