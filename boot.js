@@ -52,7 +52,7 @@
           var ws = document.createElement('span'); ws.style.whiteSpace = 'nowrap';
           w.split('').forEach(function (c) {
             var i = document.createElement('span'); i.textContent = c; i.style.display = 'inline-block'; ws.append(i);
-            i.animate([{ opacity: 0, translate: '0 .7em' }, { opacity: 1, translate: '0 0' }], { duration: 420, delay: 35 * n++, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+            i.animate([{ opacity: 0, translate: '0 .7em' }, { opacity: 1, translate: '0 0' }], { duration: 420, delay: 22 * n++, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
           });
           box.append(ws);
         });

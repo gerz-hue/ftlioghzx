@@ -1,6 +1,6 @@
 .bighead{margin:6px 0 22px;font:900 clamp(2.8rem,15vw,6rem)/.92 system-ui,sans-serif;letter-spacing:-.04em;text-transform:uppercase}
 .bighead span{display:block}
-.bighead span+span{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.bighead>span+span{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
 /* about: foto jadi pembuka */
 @media(max-width:800px){#about .about{display:flex;flex-direction:column;gap:20px}#about .about>.col{display:contents}#about .photo-card{order:-1}}
 /* demo terjemahan */
@@ -138,3 +138,10 @@ main[hidden]{display:none!important}
 @keyframes halus{from{opacity:0;filter:blur(8px);transform:translateY(16px) scale(.45)}to{opacity:1;filter:none;transform:none}}
 #intro .word span{transition:translate .5s ease,opacity .5s ease}
 #intro.out .word span:nth-child(1){translate:-36px 0;opacity:.35}#intro.out .word span:nth-child(2){translate:-27px 0;opacity:.35}#intro.out .word span:nth-child(3){translate:-18px 0;opacity:.35}#intro.out .word span:nth-child(4){translate:-9px 0;opacity:.35}#intro.out .word span:nth-child(5){translate:0px 0;opacity:.35}#intro.out .word span:nth-child(6){translate:9px 0;opacity:.35}#intro.out .word span:nth-child(7){translate:18px 0;opacity:.35}#intro.out .word span:nth-child(8){translate:27px 0;opacity:.35}#intro.out .word span:nth-child(9){translate:36px 0;opacity:.35}
+
+/* garis judul: gambar dari kiri + titik ujung + kilau lewat */
+.mk:after{left:0;right:0;bottom:-.1em;height:3px;border-radius:3px;opacity:1;z-index:0;background:linear-gradient(90deg,transparent 35%,var(--fg) 50%,transparent 65%) 100% 0/300% 100% no-repeat,color-mix(in srgb,var(--fg) 45%,transparent);animation:mark 1s .45s cubic-bezier(.65,0,.2,1) both,mkrun 3.2s 1.6s ease-in-out infinite}
+.mk:before{content:"";position:absolute;left:calc(100% - 5px);bottom:calc(-.1em - 4px);width:11px;height:11px;border-radius:50%;background:var(--fg);animation:mknode 1s .45s cubic-bezier(.65,0,.2,1) both,mkping 3.2s 1.6s ease-out infinite}
+@keyframes mknode{from{left:-5px;opacity:0}15%{opacity:1}}
+@keyframes mkrun{0%{background-position:100% 0,0 0}60%,100%{background-position:0 0,0 0}}
+@keyframes mkping{0%,45%{box-shadow:0 0 0 0 transparent}60%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fg) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
