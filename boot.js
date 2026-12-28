@@ -24,7 +24,7 @@
       m.dataset.page = p; m.hidden = true; mains[p] = m; titles[p] = d.title;
       after.after(m); after = m;
     });
-    return Promise.all(['app.js', 'extra.js', 'more.js', 'enhance.js', 'ryo.js'].map(js));
+    return Promise.all(['app.js', 'extra.js', 'more.js', 'enhance.js', 'ryo.js', 'stack.js'].map(js));
   }).then(function () {
     document.body.classList.add('booted');
     window.go = go;

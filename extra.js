@@ -35,25 +35,4 @@
     };
     addEventListener('scroll', slide, { passive: true }); slide();
   }
-  var works = document.querySelector('.works');
-  if (works) {
-    var cards = Array.prototype.slice.call(works.querySelectorAll(':scope > .card'));
-    var head = works.querySelector('.tlhead'); if (head) head.remove();
-    works.classList.remove('tlx'); works.classList.add('flow');
-    cards.forEach(function (c) { c.classList.remove('rv', 'r', 'in'); c.style.transitionDelay = ''; });
-    var dots = document.createElement('div'); dots.className = 'dots'; dots.innerHTML = cards.map(function () { return '<i></i>'; }).join('');
-    works.after(dots);
-    var turn = function () {
-      var mid = works.getBoundingClientRect().left + works.clientWidth / 2, best = 0, near = 9;
-      cards.forEach(function (c, n) {
-        var w = c.offsetWidth, k = (works.getBoundingClientRect().left + c.offsetLeft - works.offsetLeft - works.scrollLeft + w / 2 - mid) / w;
-        var a = Math.min(1, Math.abs(k)), s = Math.max(-1, Math.min(1, k));
-        c.style.transform = 'translateX(' + (-s * 26) + 'px) rotateY(' + (-s * 38) + 'deg) scale(' + (1 - a * .16) + ')';
-        c.style.opacity = 1 - a * .45; c.style.zIndex = String(10 - Math.round(a * 5));
-        if (Math.abs(k) < near) { near = Math.abs(k); best = n; }
-      });
-      Array.prototype.forEach.call(dots.children, function (d, n) { d.classList.toggle('on', n === best); });
-    };
-    works.addEventListener('scroll', turn, { passive: true }); addEventListener('resize', turn); turn();
-  }
 })();
