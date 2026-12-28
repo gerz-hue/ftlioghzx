@@ -33,11 +33,6 @@ header.nav .logo span:after{font-size:31px}
 .footname{letter-spacing:0;font-size:25vw}
 
 /* pindah halaman: dorong ke atas */
-@media (prefers-reduced-motion: no-preference){
-  @view-transition{navigation:auto}
-  ::view-transition-old(root){animation:dorong-keluar .45s cubic-bezier(.32,.72,0,1) both;mix-blend-mode:normal}
-  ::view-transition-new(root){animation:dorong-masuk .45s cubic-bezier(.32,.72,0,1) both;mix-blend-mode:normal}
-}
 @keyframes dorong-keluar{to{transform:translateY(-22%);opacity:.25}}
 @keyframes dorong-masuk{from{transform:translateY(100%)}}
 
@@ -122,3 +117,6 @@ header.nav{background:linear-gradient(var(--bg) 0 80%,transparent)!important;pad
 .rail .tip{left:50%;top:-34px;translate:-50% 0}
 main .wrap,footer .wrap{padding-left:18px}
 footer{padding-bottom:74px}
+
+body:not(.booted) main{visibility:hidden}
+main[hidden]{display:none!important}

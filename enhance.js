@@ -1,7 +1,7 @@
 /* poles animasi, tanpa library luar */
 (function () {
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var body = document.body, home = !!document.getElementById('kstage');
+  var body = document.body, home = function () { return (window.page || 'index') === 'index'; };
   var spring = 'cubic-bezier(.34,1.56,.64,1)', out = 'cubic-bezier(.22,1,.36,1)';
   var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
@@ -10,7 +10,7 @@
   function scrolled() {
     var y = scrollY;
     body.classList.toggle('scrolled', y > 30);
-    body.classList.toggle('top-home', home && y < 40);
+    body.classList.toggle('top-home', home() && y < 40);
     if (Math.abs(y - lastY) > 6) { body.classList.toggle('down', y > lastY && y + innerHeight < document.documentElement.scrollHeight - 40); lastY = y; }
   }
   addEventListener('scroll', scrolled, { passive: true }); scrolled();

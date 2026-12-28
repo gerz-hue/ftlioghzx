@@ -21,7 +21,7 @@
   function size(){
     var w=card.offsetWidth,h=card.offsetHeight; d=Math.min(1.5,devicePixelRatio||1);
     if(W!==w||H!==h){W=w;H=h;cv.width=cache.width=Math.round(w*d);cv.height=cache.height=Math.round(h*d);ready=false}
-    if(!ready&&alt.complete&&alt.naturalWidth){o.setTransform(d,0,0,d,0,0);world(w,h);ready=true}
+    if(!ready&&w&&h&&alt.complete&&alt.naturalWidth){o.setTransform(d,0,0,d,0,0);world(w,h);ready=true}
   }
   function circle(c,rad){if(rad>1)x.drawImage(dot,c.x-rad,c.y-rad,rad*2,rad*2)}
   function frame(now){
