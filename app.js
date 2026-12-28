@@ -1,3 +1,6 @@
+/* pindah halaman: isi langsung tampil */
+var navIn=document.referrer.indexOf(location.origin+'/')===0;
+function diLayar(el){return navIn&&el.getBoundingClientRect().top<innerHeight}
 /* alamat lama .html dirapikan */
 if(/ghzxsx\.my\.id$/.test(location.hostname)&&/\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);
 
@@ -198,7 +201,8 @@ if(/ghzxsx\.my\.id$/.test(location.hostname)&&/\.html$/.test(location.pathname))
   }
 
   /* scroll animation: reveal + timeline progress */
-  var rvEls = Array.prototype.slice.call(document.querySelectorAll('.hero .codebox, .hero .lede, .hero .cta-row, .hero .ticker, .hero .status, #about .card, .work, .step, .head, .contact .card'));
+  var rvEls = Array.prototype.slice.call(document.querySelectorAll('.hero .codebox, .hero .lede, .hero .cta-row, .hero .ticker, .hero .status, #about .card, .work, .step, .head, .contact .card'))
+    .filter(function (el) { return !diLayar(el); });
   rvEls.forEach(function (el) {
     el.classList.add('rv');
     el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) % 4) * 90 + 'ms';
@@ -382,7 +386,7 @@ requestAnimationFrame(t=>{last=t;draw(t)});
       if((f-6)/4>=txt.length){n.textContent=txt;clearInterval(iv);}
     },45);
   }
-  if(!still){words();mark();scramble();
+  if(!still){words();mark();if(!navIn)scramble();
     document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){words();mark();});});}
   document.querySelectorAll('.card').forEach(function(c){
     var g=document.createElement('i');g.className='glow';g.setAttribute('aria-hidden','true');
@@ -424,10 +428,9 @@ var r=document.createElement('nav');r.className='rail';
 r.innerHTML='<a class="logo2" href="./"><img src="img/g-putih.png" alt="G"></a><i class="dot"></i>'+items.map(function(a){return '<a data-p="'+a[0]+'" href="'+a[1]+'" aria-label="'+a[3]+'"><svg class="i"><use href="#'+a[2]+'"/></svg></a>'}).join('')+'<a class="wa" href="https://t.me/rinesx" aria-label="Telegram"><svg class="i"><use href="#i-send"/></svg></a>';
 document.body.appendChild(r);
 var dot=r.querySelector('.dot'),main=document.querySelector('main');
-function on(a,tip){r.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);var t=x.querySelector('.tip');if(t)t.remove()});dot.style.transform='translateY('+a.offsetTop+'px)';
+function on(a,tip){r.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);var t=x.querySelector('.tip');if(t)t.remove()});dot.style.transform='translateX('+a.offsetLeft+'px)';
  if(tip){var s=document.createElement('span');s.className='tip';s.textContent=a.getAttribute('aria-label');a.appendChild(s);setTimeout(function(){s.style.opacity=0},1300)}}
 var me=r.querySelector('[data-p="'+cur+'"]');if(me){dot.style.transition='none';on(me,true);dot.offsetHeight;dot.style.transition=''}
-main.classList.add('pop');
-r.addEventListener('click',function(e){var a=e.target.closest('a[data-p]');if(!a)return;e.preventDefault();e.stopPropagation();on(a,true);setTimeout(function(){location.href=a.getAttribute('href')},380)},true);
+r.addEventListener('click',function(e){var a=e.target.closest('a[data-p]');if(!a)return;e.preventDefault();e.stopPropagation();on(a,true);setTimeout(function(){location.href=a.getAttribute('href')},90)},true);
 var last=scrollY;addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-last)<6)return;var h=y>last&&y>80;r.classList.toggle('hide',h);document.body.classList.toggle('wide',h);last=y},{passive:true});
 })();

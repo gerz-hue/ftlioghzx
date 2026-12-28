@@ -40,6 +40,7 @@
       el.style.opacity = '';
     });
   }, { rootMargin: '0px 0px -6% 0px' });
+  items = items.filter(function (el) { return !diLayar(el); });
   items.forEach(function (el) { el.style.opacity = '0'; seen.observe(el); });
 
   // ikon dan gambar di kartu karya "mekar", lalu ikut gerak pas scroll
@@ -54,6 +55,7 @@
       });
     });
   }, { threshold: .3 });
+  arts = arts.filter(function (a) { return !diLayar(a); });
   arts.forEach(function (a) { bloom.observe(a); });
 
   // kartu miring ikut jari
@@ -76,3 +78,5 @@
   });
 
 })();
+
+;if(navIn&&document.getAnimations)document.getAnimations().forEach(function(a){try{if(isFinite(a.effect.getComputedTiming().endTime))a.finish()}catch(e){}});

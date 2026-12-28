@@ -35,10 +35,10 @@ header.nav .logo span:after{font-size:31px}
 /* pindah halaman: dorong ke atas */
 @media (prefers-reduced-motion: no-preference){
   @view-transition{navigation:auto}
-  ::view-transition-old(root){animation:dorong-keluar .6s cubic-bezier(.7,0,.25,1) both;mix-blend-mode:normal}
-  ::view-transition-new(root){animation:dorong-masuk .6s cubic-bezier(.7,0,.25,1) both;mix-blend-mode:normal}
+  ::view-transition-old(root){animation:dorong-keluar .45s cubic-bezier(.32,.72,0,1) both;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:dorong-masuk .45s cubic-bezier(.32,.72,0,1) both;mix-blend-mode:normal}
 }
-@keyframes dorong-keluar{to{transform:translateY(-100%)}}
+@keyframes dorong-keluar{to{transform:translateY(-22%);opacity:.25}}
 @keyframes dorong-masuk{from{transform:translateY(100%)}}
 
 /* kartu Ryo */
@@ -111,3 +111,14 @@ header.nav{view-transition-name:topbar}
 ::view-transition-old(topbar){display:none}
 ::view-transition-new(topbar){animation:none}
 .bigname{font-size:clamp(2.6rem,14.6vw,7.5rem)}
+
+/* header solid biar isi gak nabrak */
+header.nav{background:linear-gradient(var(--bg) 0 80%,transparent)!important;padding-bottom:10px!important}
+
+/* dock bawah */
+.rail{top:auto;bottom:12px;left:0;right:0;margin:0 auto;width:max-content;height:50px;flex-direction:row;padding:0 8px;gap:10px}
+.rail.hide{transform:translateY(80px)}
+.rail .dot{left:0;top:5px}
+.rail .tip{left:50%;top:-34px;translate:-50% 0}
+main .wrap,footer .wrap{padding-left:18px}
+footer{padding-bottom:74px}
